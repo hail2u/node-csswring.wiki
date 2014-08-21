@@ -1,1 +1,5 @@
-Welcome to the node-csswring wiki!
+# CSSWring
+
+Minify CSS file. That's only.
+
+- [[Optimizations]]
