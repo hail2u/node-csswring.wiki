@@ -132,7 +132,25 @@ becomes:
 .foo{font-family:Helvetica Neue,Arial,"Font 01",sans-serif}
 ```
 
-## Unit Omission
+## Leading Zeros in Number
+
+Omit leading zeros in number.
+
+```css
+.foo {
+  top: 00102px;
+}
+```
+
+becomes:
+
+```css
+.foo {
+  top: 102px;
+}
+```
+
+## Zero value Unit
 
 Omit unit if value is 0.
 
@@ -148,20 +166,20 @@ becomes:
 .foo{margin:0}
 ```
 
-## Decimal Leading Zero Omission
+## Decimal with Zeros
 
-Omit leading zero from decimal number.
+Omit leading and trailing zeros from decimal number.
 
 ```css
 .foo {
-  font-size: 0.875em;
+  font-size: 01.8750em;
 }
 ```
 
 becomes:
 
 ```css
-.foo{font-size:.875em}
+.foo{font-size:1.875em}
 ```
 
 ## Hex Color
