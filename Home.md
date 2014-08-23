@@ -234,3 +234,38 @@ becomes:
 ```css
 .foo{font-weight:400}.bar{font-weight:700}
 ```
+
+## Empty `@media` block
+
+Remove empty `@media` block.
+
+```css
+.foo {
+  display: block;
+}
+
+@media (min-width:99px) {
+  .foo {}
+}
+```
+
+becomes:
+
+```css
+.foo{display:block}
+```
+
+## URL in `@import`
+
+Use quoted string instead of `url()` notation in `@import`.
+
+```css
+@import url("foo.css");
+@import url(bar.css);
+```
+
+becomes:
+
+```css
+@import"foo.css";@import"bar.css"
+```
