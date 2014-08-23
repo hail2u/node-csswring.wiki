@@ -150,7 +150,7 @@ becomes:
 }
 ```
 
-## Zero value Unit
+## Zero Value Unit
 
 Omit unit if value is 0.
 
