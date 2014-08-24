@@ -11,12 +11,17 @@ Minify or remove white spaces as possible.
     .bar {
   display             :   block  ;
    }
+
+.baz +  .qux {
+  display: block !important;
+  background-image: url( "baz.png"   );
+}
 ```
 
 becomes:
 
 ```css
-.foo,.bar{display:block}
+.foo,.bar{display:block}.baz+.qux{display:block!important;background-image:url("baz.png")}
 ```
 
 ## Comments
@@ -34,7 +39,164 @@ becomes:
 /*! This comment will NOT be removed. */
 ```
 
-## Last Semicolon
+## Value
+
+### Skip `content` Property Value
+
+Don't touch `content` property value.
+
+```css
+.foo::before {
+  content: " Lorem  ipsum   dolor   sit  amet. ";
+}
+```
+
+becomes:
+
+```css
+.foo::before{content:" Lorem  ipsum   dolor   sit  amet. "}
+```
+
+### Font Family Cleaning
+
+Unquote `font-family` values as possible.
+
+```css
+.foo {
+  font-family: "Helvetica Neue", "Arial", "Font 01", sans-serif;
+}
+```
+
+becomes:
+
+```css
+.foo{font-family:Helvetica Neue,Arial,"Font 01",sans-serif}
+```
+
+### Leading Zeros in Number
+
+Omit leading zeros in number.
+
+```css
+.foo {
+  top: 00102px;
+}
+```
+
+becomes:
+
+```css
+.foo {
+  top: 102px;
+}
+```
+
+### Zero Value Unit
+
+Omit unit if value is 0.
+
+```css
+.foo {
+  margin: 0px;
+}
+```
+
+becomes:
+
+```css
+.foo{margin:0}
+```
+
+### Decimal with Zeros
+
+Omit leading and trailing zeros from decimal number.
+
+```css
+.foo {
+  font-size: 01.8750em;
+}
+```
+
+becomes:
+
+```css
+.foo{font-size:1.875em}
+```
+
+### Hex Color
+
+Convert `rgb()` and `hsl()` colors to Hex notation.
+
+```css
+.foo {
+  color: rgb(36, 36, 36);
+  background-color: hsl(0, 0%, 93.5%);
+}
+```
+
+becomes:
+
+```css
+.foo{color:#242424;background-color:#eee}
+```
+
+### Multiple Zeros
+
+Gather zeros into one zero.
+
+```css
+.foo {
+  margin: 0 0 0 0;
+}
+```
+
+becomes:
+
+```css
+.foo{margin:0}
+```
+
+### Multiple Values
+
+Gather values as possible.
+
+```css
+.foo {
+  margin: 1px 2px 3px 2px;
+  padding: 1px 2px 1px 2px;
+  border-color: #000 #000 #000 #000;
+}
+```
+
+becomes:
+
+```css
+.foo{margin:1px 2px 3px;padding:1px 2px;border-color:#000}
+```
+
+### Font Weight in Number
+
+Replace `normal` and `bold` in `font-weight` with `400 and `700`.
+
+```css
+.foo {
+  font-weight: normal;
+}
+
+.bar {
+  font-weight: bold;
+}
+```
+
+becomes:
+
+```css
+.foo{font-weight:400}.bar{font-weight:700}
+```
+
+## Ruleset
+
+### Last Semicolon
 
 Omit semicolon of last declaration in ruleset.
 
@@ -51,7 +213,7 @@ becomes:
 .foo{margin:0;padding:0}
 ```
 
-## Empty Ruleset
+### Empty Ruleset
 
 Remove empty ruleset.
 
@@ -70,7 +232,7 @@ becomes:
 .bar{display:block}
 ```
 
-## Duplicate Declarations
+### Duplicate Declarations
 
 Remove duplicate declarations.
 
@@ -88,7 +250,26 @@ becomes:
 .foo{color:#fff;color:rgba(255,255,255,0)}
 ```
 
-## Single `@charset`
+## At-Rules
+
+### Last Semicolon
+
+Omit last semicolon of last declaration in at-rule block (such as `@font-face`).
+
+```css
+@font-face {
+  font-family: "Foo";
+  src: url("foo.woff") format("woff");
+}
+```
+
+becomes:
+
+```css
+@font-face{font-family:Foo;src:url("foo.woff") format("woff")}
+```
+
+### Single `@charset`
 
 Bring first `@charset` top, and delete rest.
 
@@ -116,144 +297,7 @@ becomes:
 @charset "UTF-8";.foo{display:block}.bar{display:block}.baz{display:block}
 ```
 
-## Font Family Cleaning
-
-Unquote `font-family` values as possible.
-
-```css
-.foo {
-  font-family: "Helvetica Neue", "Arial", "Font 01", sans-serif;
-}
-```
-
-becomes:
-
-```css
-.foo{font-family:Helvetica Neue,Arial,"Font 01",sans-serif}
-```
-
-## Leading Zeros in Number
-
-Omit leading zeros in number.
-
-```css
-.foo {
-  top: 00102px;
-}
-```
-
-becomes:
-
-```css
-.foo {
-  top: 102px;
-}
-```
-
-## Zero Value Unit
-
-Omit unit if value is 0.
-
-```css
-.foo {
-  margin: 0px;
-}
-```
-
-becomes:
-
-```css
-.foo{margin:0}
-```
-
-## Decimal with Zeros
-
-Omit leading and trailing zeros from decimal number.
-
-```css
-.foo {
-  font-size: 01.8750em;
-}
-```
-
-becomes:
-
-```css
-.foo{font-size:1.875em}
-```
-
-## Hex Color
-
-Convert `rgb()` and `hsl()` colors to Hex notation.
-
-```css
-.foo {
-  color: rgb(36, 36, 36);
-  background-color: hsl(0, 0%, 93.5%);
-}
-```
-
-becomes:
-
-```css
-.foo{color:#242424;background-color:#eee}
-```
-
-## Multiple Zeros
-
-Gather zeros into one zero.
-
-```css
-.foo {
-  margin: 0 0 0 0;
-}
-```
-
-becomes:
-
-```css
-.foo{margin:0}
-```
-
-## Multiple Values
-
-Gather values as possible.
-
-```css
-.foo {
-  margin: 1px 2px 3px 2px;
-  padding: 1px 2px 1px 2px;
-  border-color: #000 #000 #000 #000;
-}
-```
-
-becomes:
-
-```css
-.foo{margin:1px 2px 3px;padding:1px 2px;border-color:#000}
-```
-
-## Font Weight in Number
-
-Replace `normal` and `bold` in `font-weight` with `400 and `700`.
-
-```css
-.foo {
-  font-weight: normal;
-}
-
-.bar {
-  font-weight: bold;
-}
-```
-
-becomes:
-
-```css
-.foo{font-weight:400}.bar{font-weight:700}
-```
-
-## Empty `@media` block
+### Empty `@media` block
 
 Remove empty `@media` block.
 
@@ -273,7 +317,7 @@ becomes:
 .foo{display:block}
 ```
 
-## URL in `@import`
+### URL in `@import`
 
 Use quoted string instead of `url()` notation in `@import`.
 
@@ -285,5 +329,5 @@ Use quoted string instead of `url()` notation in `@import`.
 becomes:
 
 ```css
-@import"foo.css";@import"bar.css"
+@import"foo.css";@import"bar.css";
 ```
