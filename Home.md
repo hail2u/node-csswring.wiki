@@ -2,6 +2,8 @@ Minify CSS file with Source Map. That's only.
 
 # Minification Details
 
+Also see [`/test/` directory](https://github.com/hail2u/node-csswring/tree/master/test).
+
 ## White Spaces
 
 Minify or remove white spaces as possible.
@@ -138,6 +140,23 @@ becomes:
 
 ```css
 .foo{color:#242424;background-color:#eee}
+```
+
+### URL Quote
+
+Unquote inside `url()` notation if possible.
+
+```css
+.foo {
+  background-image: url("foo.png");
+  cursor: url("/~john/foo.cur");
+}
+```
+
+becomes:
+
+```css
+.foo{background-image:url(foo.png);cursor:url("/~john/foo.cur")}
 ```
 
 ### Multiple Zeros
