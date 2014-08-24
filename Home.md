@@ -316,9 +316,9 @@ becomes:
 @charset "UTF-8";.foo{display:block}.bar{display:block}.baz{display:block}
 ```
 
-### Empty `@media` block
+### Empty at-rule block
 
-Remove empty `@media` block.
+Remove all empty at-rule block.
 
 ```css
 .foo {
@@ -327,6 +327,9 @@ Remove empty `@media` block.
 
 @media (min-width:99px) {
   .foo {}
+}
+
+@page :left {
 }
 ```
 
@@ -349,4 +352,19 @@ becomes:
 
 ```css
 @import"foo.css";@import"bar.css";
+```
+
+### URL in `@namespace`
+
+Use quoted string instead of `url()` notation in `@namespace`.
+
+```css
+@namespace url("foo.css");
+@namespace bar url(bar.css);
+```
+
+becomes:
+
+```css
+@namespace"foo.css";@namespace bar"bar.css";
 ```
