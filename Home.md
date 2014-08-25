@@ -1,4 +1,4 @@
-Minify CSS file with Source Map. That's only.
+Minify CSS file with Source Maps. That's only.
 
 # Minification Details
 
