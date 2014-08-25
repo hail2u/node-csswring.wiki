@@ -369,3 +369,25 @@ becomes:
 ```css
 @namespace"foo.css";@namespace bar"bar.css";
 ```
+
+### `@keyframes` Animation Name
+
+Unquote animation name in `@keyframes`.
+
+```css
+@keyframes "foo" {
+  from {
+    top: 0px;
+  }
+
+  to {
+    top: 100px;
+  }
+}
+```
+
+becomes:
+
+```css
+@keyframes foo{from{top:0}to{top:100px}}
+```
