@@ -125,12 +125,13 @@ becomes:
 .foo{font-size:1.875em}
 ```
 
-### Hex Color
+### Color
 
-Convert `rgb()` and `hsl()` colors to Hex notation.
+Convert colors to its shortest form.
 
 ```css
 .foo {
+  border-color: #f00;
   color: rgb(36, 36, 36);
   background-color: hsl(0, 0%, 93.5%);
 }
@@ -139,7 +140,7 @@ Convert `rgb()` and `hsl()` colors to Hex notation.
 becomes:
 
 ```css
-.foo{color:#242424;background-color:#eee}
+.foo{border-color:red;color:#242424;background-color:#eee}
 ```
 
 ### URL Quote
