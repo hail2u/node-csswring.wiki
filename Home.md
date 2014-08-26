@@ -134,13 +134,14 @@ Convert colors to its shortest form.
   border-color: #f00;
   color: rgb(36, 36, 36);
   background-color: hsl(0, 0%, 93.5%);
+  outline-color: rgba(0, 0, 0, 0);
 }
 ```
 
 becomes:
 
 ```css
-.foo{border-color:red;color:#242424;background-color:#eee}
+.foo{border-color:red;color:#242424;background-color:#eee;outline-color:transparent}
 ```
 
 ### URL Quote
