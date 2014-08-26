@@ -352,7 +352,7 @@ Use quoted string instead of `url()` notation in `@import`.
 becomes:
 
 ```css
-@import"foo.css";@import"bar.css";
+@import"foo.css";@import"bar.css"
 ```
 
 ### URL in `@namespace`
@@ -367,7 +367,7 @@ Use quoted string instead of `url()` notation in `@namespace`.
 becomes:
 
 ```css
-@namespace"foo.css";@namespace bar"bar.css";
+@namespace"foo.css";@namespace bar"bar.css"
 ```
 
 ### `@keyframes` Animation Name
