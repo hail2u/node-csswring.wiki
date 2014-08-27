@@ -4,7 +4,7 @@ Minify CSS file with Source Maps. That's only.
 
 Also see [`/test/` directory](https://github.com/hail2u/node-csswring/tree/master/test).
 
-## White Spaces
+## White Space
 
 Minify or remove white spaces as possible.
 
@@ -26,7 +26,7 @@ becomes:
 .foo,.bar{display:block}.baz+.qux{display:block!important;background-image:url("baz.png")}
 ```
 
-## Comments
+## Comment
 
 Remove comments except `/*! ... */`.
 
@@ -59,7 +59,7 @@ becomes:
 .foo::before{content:" Lorem  ipsum   dolor   sit  amet. "}
 ```
 
-### Font Family Cleaning
+### Font Family Quote
 
 Unquote `font-family` values as possible.
 
@@ -253,7 +253,7 @@ becomes:
 .bar{display:block}
 ```
 
-### Duplicate Declarations
+### Duplicate Declaration
 
 Remove duplicate declarations.
 
@@ -271,7 +271,7 @@ becomes:
 .foo{color:#fff;color:rgba(255,255,255,0)}
 ```
 
-## At-Rules
+## At-Rule
 
 ### Last Semicolon
 
@@ -318,7 +318,26 @@ becomes:
 @charset "UTF-8";.foo{display:block}.bar{display:block}.baz{display:block}
 ```
 
-### Empty at-rule block
+### Default `@font-face` Descriptor
+
+Remove `@font-face` descriptor with default value.
+
+```css
+@font-face {
+  font-family: "Foo";
+  font-style: normal;
+  font-weight: 400;
+  src: url("foo.woff") format("woff");
+}
+```
+
+becomes:
+
+```css
+@font-face{font-family:Foo;src:url(foo.woff) format("woff")}
+```
+
+### Empty At-Rule Block
 
 Remove all empty at-rule block.
 
