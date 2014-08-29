@@ -23,7 +23,7 @@ Minify or remove white spaces as possible.
 becomes:
 
 ```css
-.foo,.bar{display:block}.baz+.qux{display:block!important;background-image:url("baz.png")}
+.foo,.bar{display:block}.baz+.qux{display:block!important;background-image:url(baz.png)}
 ```
 
 ## Comment
@@ -146,19 +146,20 @@ becomes:
 
 ### URL Quote
 
-Unquote inside `url()` notation if possible.
+Unquote inside `url()` notation if possible. If not possible, keep original style of quotation mark.
 
 ```css
 .foo {
   background-image: url("foo.png");
-  cursor: url("/~john/foo.cur");
+  list-style-image: url("/~john/foo.png");
+  cursor: url('/~john/foo.cur');
 }
 ```
 
 becomes:
 
 ```css
-.foo{background-image:url(foo.png);cursor:url("/~john/foo.cur")}
+.foo{background-image:url(foo.png);list-style-image:url("/~john/foo.png");cursor:url('/~john/foo.cur')}
 ```
 
 ### Multiple Zeros
