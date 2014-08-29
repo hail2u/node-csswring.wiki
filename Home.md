@@ -1,4 +1,4 @@
-Minify CSS file with Source Maps. That's only.
+Minify CSS file with _Source Maps_. That's only.
 
 # Minification Details
 
@@ -317,6 +317,33 @@ becomes:
 
 ```css
 @charset "UTF-8";.foo{display:block}.bar{display:block}.baz{display:block}
+```
+
+### Remove Invalid `@font-face` Block
+
+Remove `@font-face` block without required descriptors (both `src` and `font-family`).
+
+```css
+@font-face {
+  font-family: "Foo";
+  src: url("foo.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Bar";
+  font-weight: 400;
+}
+
+@font-face {
+  src: url("baz.woff") format("woff");
+  font-weight: 400;
+}
+```
+
+becomes:
+
+```css
+@font-face{font-family:Foo;src:url(foo.woff) format("woff")}
 ```
 
 ### Default `@font-face` Descriptor
