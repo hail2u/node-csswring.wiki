@@ -254,6 +254,70 @@ becomes:
 .bar{display:block}
 ```
 
+### Empty Selector
+
+Remove rulesets with empty selector.
+
+```css
+{
+  display: block;
+}
+
+.foo {
+  display: block;
+}
+```
+
+becomes:
+
+```css
+.foo{display:block}
+```
+
+### Invalid Keyframe
+
+Remove invalid keyframe selector.
+
+```css
+@keyframes foo {
+  to {
+    top: 100px;
+  }
+
+  bar, 50% {
+    top: 50px;
+  }
+
+  -25% {
+    top: 999px;
+  }
+}
+```
+
+becomes:
+
+```css
+@keyframes foo{to{top:100px}50%{top:50px}}
+```
+
+### Duplicate Selector
+
+Remove duplicate selectors.
+
+```css
+.foo,
+.bar,
+.foo {
+  display: block;
+}
+```
+
+becomes:
+
+```css
+.bar,.foo{display:block}
+```
+
 ### Duplicate Declaration
 
 Remove duplicate declarations.
@@ -273,6 +337,20 @@ becomes:
 ```
 
 ## At-Rule
+
+### Raise `@import`
+
+Raise all `@import` rules to top of CSS.
+
+```css
+@import"foo.css";@import"bar.css";.foo{display:block}.bar{display:block}
+```
+
+becomes:
+
+```css
+@import"foo.css";@import"bar.css";.foo{display:block}.bar{display:block}
+```
 
 ### Last Semicolon
 
