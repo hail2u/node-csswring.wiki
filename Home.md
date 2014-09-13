@@ -338,18 +338,49 @@ becomes:
 
 ## At-Rule
 
-### Raise `@import`
+### Invalid `@import`
 
-Raise all `@import` rules to top of CSS.
+Remove all invalid `@import` rules.
 
 ```css
-@import"foo.css";@import"bar.css";.foo{display:block}.bar{display:block}
+@import "foo.css";
+@import "bar.css";
+
+.baz {
+  display: block
+}
+
+@import "qux.css";
 ```
 
 becomes:
 
 ```css
-@import"foo.css";@import"bar.css";.foo{display:block}.bar{display:block}
+@import"foo.css";@import"bar.css";.baz{display:block}
+```
+
+### Invalid `@charset`
+
+Keep first valid `@charset` only, remove rest.
+
+```css
+@charset "UTF-8";
+
+.foo {
+  display: block;
+}
+
+@charset "UTF-8";
+
+.bar {
+  display: block;
+}
+```
+
+becomes:
+
+```css
+@charset "UTF-8";.foo{display:block}.bar{display:block}
 ```
 
 ### Last Semicolon
@@ -369,35 +400,7 @@ becomes:
 @font-face{font-family:Foo;src:url("foo.woff") format("woff")}
 ```
 
-### Single `@charset`
-
-Bring first `@charset` top, and delete rest.
-
-```css
-.foo {
-  display: block;
-}
-
-@charset "UTF-8";
-
-.bar {
-  display: block;
-}
-
-@charset "UTF-8";
-
-.baz {
-  display: block;
-}
-```
-
-becomes:
-
-```css
-@charset "UTF-8";.foo{display:block}.bar{display:block}.baz{display:block}
-```
-
-### Remove Invalid `@font-face` Block
+### Invalid `@font-face` Block
 
 Remove `@font-face` block without required descriptors (both `src` and `font-family`).
 
