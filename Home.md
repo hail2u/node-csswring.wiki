@@ -43,7 +43,7 @@ becomes:
 
 ## Value
 
-### Skip `content` Property Value
+### `content` Property
 
 Don't touch `content` property value.
 
