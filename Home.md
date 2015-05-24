@@ -198,7 +198,7 @@ becomes:
 
 ### Font Weight in Number
 
-Replace `normal` and `bold` in `font-weight` with `400 and `700`.
+Replace `normal` and `bold` in `font-weight` with `400` and `700`.
 
 ```css
 .foo {
