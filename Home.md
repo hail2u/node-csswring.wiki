@@ -336,6 +336,22 @@ becomes:
 .foo{color:#fff;color:rgba(255,255,255,0)}
 ```
 
+### Unnecessary Colon
+
+Remove unnecessary colon from some pseudo elements (`::before`, `::after`, `::first-line`, and `::first-letter`).
+
+```css
+.foo::before {
+  color: black;
+}
+```
+
+becomes:
+
+```css
+.foo:before{color:black}
+```
+
 ## At-Rule
 
 ### Invalid `@import`
