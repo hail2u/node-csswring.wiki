@@ -352,6 +352,23 @@ becomes:
 .foo:before{color:black}
 ```
 
+### Erroneous Property
+
+Removes a declaration that has erroneous property.
+
+```css
+.foo {
+  color: black;
+  col!or: red;
+}
+```
+
+becomes:
+
+```css
+.foo{color:black}
+```
+
 ## At-Rule
 
 ### Invalid `@import`
