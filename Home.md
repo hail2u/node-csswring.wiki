@@ -354,10 +354,11 @@ becomes:
 
 ### Erroneous Property
 
-Removes a declaration that has erroneous property.
+Remove a declaration that has erroneous property.
 
 ```css
 .foo {
+  --Custom: black;
   color: black;
   col!or: red;
 }
@@ -366,7 +367,7 @@ Removes a declaration that has erroneous property.
 becomes:
 
 ```css
-.foo{color:black}
+.foo{--Custom:black;color:black}
 ```
 
 ## At-Rule
