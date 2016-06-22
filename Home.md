@@ -109,6 +109,22 @@ becomes:
 .foo{margin:0}
 ```
 
+### Shortest Unit for Zero Value
+
+Shorten unit if value is 0.
+
+```css
+.foo {
+  transform-duration: 0ms;
+}
+```
+
+becomes:
+
+```css
+.foo{transform-duration:0s}
+```
+
 ### Decimal with Zeros
 
 Omit leading and trailing zeros from decimal number.
