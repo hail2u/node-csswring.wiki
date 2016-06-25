@@ -115,14 +115,14 @@ Shorten unit if value is 0.
 
 ```css
 .foo {
-  transform-duration: 0ms;
+  transition-duration: 0ms;
 }
 ```
 
 becomes:
 
 ```css
-.foo{transform-duration:0s}
+.foo{transition-duration:0s}
 ```
 
 ### Decimal with Zeros
@@ -230,6 +230,24 @@ becomes:
 
 ```css
 .foo{font-weight:400}.bar{font-weight:700}
+```
+
+## Shortest unit
+
+Convert to shorter unit if possible.
+
+```css
+.foo {
+  pitch: 48000Hz;
+  transform-duration: 1000ms;
+  translate-function: rotate(100grad);
+}
+```
+
+becomes:
+
+```css
+.foo{pitch:48kHz;transition-duration:1s;transition-timing-function:rotate(90deg)}
 ```
 
 ## Ruleset
