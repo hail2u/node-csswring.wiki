@@ -1,4 +1,43 @@
-Minify CSS file with _Source Maps_. That's only.
+A CSS minifier of PostCSS, by PostCSS, for PostCSS
+
+<!-- #toc -->
+* [Minification Details](#minification-details)
+  * [White Space](#white-space)
+  * [Comment](#comment)
+  * [Value](#value)
+    * [`content` Property](#content-property)
+    * [Font Family Quote](#font-family-quote)
+    * [Leading Zeros in Number](#leading-zeros-in-number)
+    * [Zero Value Unit](#zero-value-unit)
+    * [Shortest Unit for Zero Value](#shortest-unit-for-zero-value)
+    * [Decimal with Zeros](#decimal-with-zeros)
+    * [Color](#color)
+    * [URL Quote](#url-quote)
+    * [Multiple Zeros](#multiple-zeros)
+    * [Multiple Values](#multiple-values)
+    * [Font Weight in Number](#font-weight-in-number)
+  * [Shortest unit](#shortest-unit)
+  * [Ruleset](#ruleset)
+    * [Last Semicolon](#last-semicolon)
+    * [Empty Ruleset](#empty-ruleset)
+    * [Empty Selector](#empty-selector)
+    * [Invalid Keyframe](#invalid-keyframe)
+    * [Duplicate Selector](#duplicate-selector)
+    * [Duplicate Declaration](#duplicate-declaration)
+    * [Unnecessary Colon](#unnecessary-colon)
+    * [Erroneous Property](#erroneous-property)
+  * [At-Rule](#at-rule)
+    * [Invalid `@import`](#invalid-import)
+    * [Invalid `@charset`](#invalid-charset)
+    * [Last Semicolon](#last-semicolon-1)
+    * [Invalid `@font-face` Block](#invalid-font-face-block)
+    * [Default `@font-face` Descriptor](#default-font-face-descriptor)
+    * [Empty At-Rule Block](#empty-at-rule-block)
+    * [URL in `@import`](#url-in-import)
+    * [URL in `@namespace`](#url-in-namespace)
+    * [`@keyframes` Animation Name](#keyframes-animation-name)
+
+<!-- /toc -->
 
 # Minification Details
 
@@ -232,7 +271,7 @@ becomes:
 .foo{font-weight:400}.bar{font-weight:700}
 ```
 
-## Shortest unit
+### Shortest unit
 
 Convert to shorter unit if possible.
 
